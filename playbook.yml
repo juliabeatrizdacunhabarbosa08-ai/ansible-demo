@@ -1,0 +1,13 @@
+- name: Configuração inicial #nome amigavel
+  hosts: all #todas as vms do inventario
+  become: true #responsavel pela elevação do usuario (sudo)
+  tasks: 
+    - name: Atualizar pacotes 
+      apt: #modulo apt
+        update_cache: yes # apt update
+        upgrade: dist #sudo apt upgarde
+
+    - name: instalar pacotes basicos
+      apt: 
+        name: tree
+        state: present
